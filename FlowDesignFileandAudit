@@ -1,0 +1,44 @@
+1. Program Flowchart
+This flowchart tracks the user's journey from the main menu through the various database and service modules.
+1.	Start: Initialize BioMedManager and inventory LinkedList.
+2.	Menu Loop: Await user input (Choices 1–6).
+3.	Process Path:
+o	Add: Collect string/double data $\rightarrow$ Instantiate MedicalDevice $\rightarrow$ Add to List.
+o	Service: Search by propertyTag $\rightarrow$ If found, generate 10-digit ID $\rightarrow$ Append ServiceEntry to nested List $\rightarrow$ Print .txt report.
+o	Search: Filter inventory by department $\rightarrow$ Display matching nodes.
+o	Export/Import: Serialize/Deserialize data to Inventory_Database.csv.
+4.	End: Terminate on choice 6.
+________________________________________
+2. Software Design File (SDF)
+Project Information
+•	System Name: BioMed Asset & IPM Management System
+•	Version: 1.0.2
+•	Language: Java 8+
+•	Architecture: Object-Oriented (OO) with Linked List Data Structures.
+Class Architecture
+Class	Responsibility	Data Structure
+ServiceEntry	Stores individual IPM event data.	Serialized Object
+MedicalDevice	Primary asset record; contains the nested history.	LinkedList<ServiceEntry>
+BioMedManager	Logic Controller (CRUD, Search, I/O).	LinkedList<MedicalDevice>
+BioMedSystemMain	User Interface (CLI) and Menu routing.	Scanner/Loop
+Data Persistence Design
+The system utilizes a CSV Flat-File Database. Nested relationships (Service History) are handled via Secondary Delimiters:
+•	Primary Delimiter: , (Comma) for field separation.
+•	Record Delimiter: | (Pipe) for separating individual history events.
+•	Internal Delimiter: ; (Semicolon) for separating data within a history event.
+________________________________________
+3. ISO 62366 Usability Audit Report (Summary)
+Standard: ISO 62366-1:2015 – Application of usability engineering to medical devices.
+A. Use Specification
+•	Intended User: Biomedical Engineers, Clinical Engineering Technicians.
+•	Use Environment: Hospital engineering workshops, clinical wards (mobile workstations).
+•	Primary Task: Documenting electrical safety compliance (AS/NZS 3551).
+B. Formative Evaluation (Audit Findings)
+User Interface Element	Safety/Usability Observation	Risk Mitigation
+Manual Data Entry	Risk of typos in "Property Tag" causing record mismatch.	System includes a "Search" verification before appending service history.
+CSV Import/Export	User might delete CSV accidentally, losing the database.	Recommendation: Implement a backup .bak file generation on export.
+IPM Generation	Auto-generation of 10-digit serial prevents duplicate IDs.	Unique ID logic ensures traceability for auditing.
+Department Filter	High visibility of assets per ward improves clinical safety.	Clear tabular output prevents reading the wrong line.
+C. Hazard Identification
+•	H1: Incorrect entry of electrical safety results (e.g., entering $0.5 \Omega$ instead of $0.1 \Omega$).
+•	Control: The Printed .txt report explicitly lists the AS/NZS 3551 limit ($< 0.2 \Omega$) next to the entry for manual cross-verification.
